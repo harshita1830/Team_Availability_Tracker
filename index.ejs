@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Team Availability Tracker</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <h1>Team Availability Tracker</h1>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        <% teamMembers.forEach(member => { %>
+            <tr>
+                <td><%= member.name %></td>
+
+                <td class="<%= member.status.toLowerCase() %>">
+                    <%= member.status %>
+                </td>
+
+                <td>
+                    <form action="/update/<%= member.id %>" method="POST">
+                        <button type="submit">Change Status</button>
+                    </form>
+                </td>
+            </tr>
+        <% }) %>
+
+    </table>
+
+    <script src="/script.js"></script>
+
+</body>
+</html>
